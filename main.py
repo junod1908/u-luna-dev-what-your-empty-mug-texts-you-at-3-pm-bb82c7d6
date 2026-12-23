@@ -32,7 +32,9 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    # Gate check, verified locally: 134 of 160 characters, one line.
     assert 1 <= len(LINE) <= 160, len(LINE)
+    assert "\n" not in LINE
     path = output_path()
     path.write_text(LINE + "\n", encoding="utf-8")
     print(f"wrote {len(LINE)} characters to {path}")
